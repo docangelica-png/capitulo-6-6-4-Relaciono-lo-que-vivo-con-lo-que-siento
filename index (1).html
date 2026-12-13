@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taller 6.4 – Relaciono lo que vivo con lo que siento</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+    :root {
+      --bg-ivory: #fdf8f2;
+      --bg-warm: #f5ebe0;
+      --wine-deep: #5e1726;
+      --terracotta: #c86d51;
+      --teal-soft: #5f8689;
+      --gold-rich: #c6923a;
+      --gold-light: #f3d59b;
+      --text-main: #3a2628;
+      --text-muted: #6d5457;
+      --card-bg: rgba(255, 255, 255, 0.9);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at 15% 12%, #fffaf4 0%, var(--bg-ivory) 50%, var(--bg-warm) 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      padding: 2rem 1rem 4rem;
+    }
+
+    /* Ondas del Capítulo 6 en el fondo */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .ambient-bg svg {
+      width: 100%;
+      height: 100%;
+      opacity: 0.65;
+    }
+
+    /* Destellos flotantes */
+    .sparkles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .sparkle {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fffdf2 0%, #f5c76b 55%, rgba(245, 199, 107, 0) 100%);
+      box-shadow: 0 0 12px 2px rgba(240, 185, 80, 0.55);
+      animation: floatSparkle linear infinite;
+    }
+
+    @keyframes floatSparkle {
+      0% { transform: translateY(0) scale(0.7); opacity: 0; }
+      25% { opacity: 0.95; }
+      75% { opacity: 0.85; }
+      100% { transform: translateY(-140px) scale(1.25); opacity: 0; }
+    }
+
+    /* Contenedor principal */
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 840px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(198, 146, 58, 0.52);
+      border-radius: 28px;
+      padding: 2.8rem 2.4rem;
+      box-shadow:
+        0 22px 54px rgba(94, 23, 38, 0.1),
+        0 0 0 6px rgba(255, 250, 242, 0.72),
+        inset 0 0 32px rgba(243, 213, 155, 0.25);
+      animation: fadeUp 0.8s ease-out;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Encabezado */
+    .header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.42rem 1.25rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(198, 146, 58, 0.16), rgba(95, 134, 137, 0.15));
+      border: 1px solid rgba(198, 146, 58, 0.55);
+      color: var(--wine-deep);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.2rem, 5vw, 3.1rem);
+      font-weight: 700;
+      color: var(--wine-deep);
+      line-height: 1.08;
+      margin-bottom: 0.45rem;
+    }
+
+    .subtitle {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.32rem;
+      color: var(--terracotta);
+      font-weight: 600;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      margin: 1rem auto 1.35rem;
+    }
+
+    .divider-line {
+      height: 1px;
+      width: 100px;
+      background: linear-gradient(90deg, transparent, var(--gold-rich), transparent);
+    }
+
+    .divider-star {
+      color: var(--gold-rich);
+      font-size: 1rem;
+    }
+
+    /* Selector de 4 voces integrado con estética cálida del Capítulo 6 */
+    .voice-selector-wrap {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin: 1rem 0 1.4rem;
+    }
+
+    .voice-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.52rem 1.05rem;
+      border-radius: 999px;
+      border: 1.5px solid rgba(198, 146, 58, 0.65);
+      background: #fdf6ec;
+      color: var(--wine-deep);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .voice-chip:hover {
+      background: #f6e3c2;
+      transform: translateY(-1px);
+    }
+
+    .voice-chip.active {
+      background: linear-gradient(135deg, var(--wine-deep), #7d2034);
+      color: #fff9f0;
+      border-color: var(--gold-rich);
+      box-shadow: 0 5px 14px rgba(94, 23, 38, 0.25);
+    }
+
+    /* Ilustración animada viva: Mente - Corazón - Cuerpo */
+    .visual-stage {
+      background: linear-gradient(135deg, rgba(253, 246, 236, 0.95), rgba(242, 235, 228, 0.85));
+      border: 1.5px solid rgba(198, 146, 58, 0.45);
+      border-radius: 22px;
+      padding: 1.4rem 1.2rem;
+      margin: 1.2rem 0 1.8rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 28px rgba(95, 134, 137, 0.08);
+    }
+
+    .anim-svg {
+      width: 100%;
+      max-width: 480px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .pulse-ring {
+      transform-origin: center;
+      animation: ringExpand 3.4s ease-in-out infinite;
+    }
+
+    .pulse-ring-delay {
+      transform-origin: center;
+      animation: ringExpand 3.4s ease-in-out 1.7s infinite;
+    }
+
+    @keyframes ringExpand {
+      0%, 100% { transform: scale(0.92); opacity: 0.45; }
+      50% { transform: scale(1.08); opacity: 0.95; }
+    }
+
+    .heart-beat {
+      transform-origin: 240px 108px;
+      animation: heartPulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes heartPulse {
+      0%, 100% { transform: scale(1); }
+      25% { transform: scale(1.11); }
+      45% { transform: scale(0.98); }
+      65% { transform: scale(1.08); }
+    }
+
+    .energy-flow {
+      stroke-dasharray: 8 10;
+      animation: flowDash 2.8s linear infinite;
+    }
+
+    @keyframes flowDash {
+      to { stroke-dashoffset: -36; }
+    }
+
+    .node-float {
+      animation: nodeBob 3.6s ease-in-out infinite;
+    }
+
+    @keyframes nodeBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .intro-reflection {
+      text-align: left;
+      font-size: 0.96rem;
+      line-height: 1.68;
+      color: var(--text-main);
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px dashed rgba(198, 146, 58, 0.45);
+    }
+
+    .intro-reflection p + p {
+      margin-top: 0.75rem;
+    }
+
+    .practices-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 0.9rem;
+    }
+
+    .pill {
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: rgba(95, 134, 137, 0.14);
+      color: #3e6063;
+      border: 1px solid rgba(95, 134, 137, 0.35);
+    }
+
+    /* Secciones interactivas */
+    .section-card {
+      background: #ffffff;
+      border: 1.5px solid rgba(198, 146, 58, 0.42);
+      border-radius: 22px;
+      padding: 1.7rem 1.75rem;
+      margin-bottom: 1.75rem;
+      transition: all 0.35s ease;
+      box-shadow: 0 10px 26px rgba(94, 23, 38, 0.05);
+    }
+
+    .section-card:focus-within {
+      border-color: var(--gold-rich);
+      box-shadow:
+        0 14px 34px rgba(198, 146, 58, 0.18),
+        0 0 22px rgba(243, 213, 155, 0.45);
+      transform: translateY(-2px);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+      margin-bottom: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .section-title-group {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .step-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #fff;
+      background: linear-gradient(135deg, var(--terracotta), var(--wine-deep));
+      box-shadow: 0 4px 12px rgba(94, 23, 38, 0.25);
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.58rem;
+      font-weight: 700;
+      color: var(--wine-deep);
+    }
+
+    .section-lead {
+      font-size: 0.94rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+    }
+
+    /* Preguntas internas */
+    .field-group {
+      margin-bottom: 1.2rem;
+    }
+
+    .field-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .field-label {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-weight: 600;
+      font-size: 0.96rem;
+      color: var(--wine-deep);
+      margin-bottom: 0.5rem;
+    }
+
+    .field-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold-rich);
+      flex-shrink: 0;
+    }
+
+    textarea, input[type="text"], input[type="date"] {
+      width: 100%;
+      border: 1.5px solid rgba(198, 146, 58, 0.38);
+      border-radius: 14px;
+      padding: 0.85rem 1rem;
+      font-family: inherit;
+      font-size: 0.95rem;
+      line-height: 1.55;
+      color: var(--text-main);
+      background: #fffdfb;
+      transition: all 0.25s ease;
+    }
+
+    textarea {
+      min-height: 84px;
+      resize: vertical;
+    }
+
+    textarea:focus, input[type="text"]:focus, input[type="date"]:focus {
+      outline: none;
+      border-color: var(--terracotta);
+      background: #ffffff;
+      box-shadow: 0 0 0 4px rgba(200, 109, 81, 0.12);
+    }
+
+    /* Termómetro interactivo 0 a 10 */
+    .meter-box {
+      background: linear-gradient(135deg, #fdf7ef, #f7efe6);
+      border: 1px solid rgba(198, 146, 58, 0.42);
+      border-radius: 16px;
+      padding: 1rem 1.2rem;
+    }
+
+    .meter-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.65rem;
+      gap: 0.5rem;
+    }
+
+    .meter-value-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.28rem 0.85rem;
+      border-radius: 999px;
+      background: var(--wine-deep);
+      color: #fff9f0;
+      font-weight: 700;
+      font-size: 0.88rem;
+      box-shadow: 0 4px 10px rgba(94, 23, 38, 0.2);
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #749b9d 0%, #e5b254 50%, #c8533b 100%);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid var(--wine-deep);
+      box-shadow: 0 0 12px rgba(198, 146, 58, 0.7);
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+
+    .meter-scale {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 0.45rem;
+      font-weight: 600;
+    }
+
+    /* Etiquetas clicables de sensaciones */
+    .chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .chip-btn {
+      padding: 0.34rem 0.8rem;
+      border-radius: 999px;
+      border: 1px solid rgba(95, 134, 137, 0.45);
+      background: #f5f9f9;
+      color: #3b5d60;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .chip-btn:hover, .chip-btn.active {
+      background: var(--teal-soft);
+      color: #ffffff;
+      border-color: var(--teal-soft);
+    }
+
+    .btn-listen-single {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      background: #fdf6ec;
+      color: var(--wine-deep);
+      border: 1px solid rgba(198, 146, 58, 0.55);
+      border-radius: 999px;
+      padding: 0.38rem 0.9rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .btn-listen-single:hover {
+      background: linear-gradient(135deg, #f7e4c1, #f2cfa0);
+    }
+
+    .btn-listen-single.speaking {
+      background: var(--wine-deep);
+      color: #fff9f0;
+    }
+
+    /* Barra superior de escuchar todo */
+    .actions-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.85rem;
+      margin-top: 1.5rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.88rem 1.65rem;
+      border-radius: 999px;
+      border: none;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      background: linear-gradient(135deg, #c6923a 0%, #d89b48 50%, #b87828 100%);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(184, 120, 40, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(184, 120, 40, 0.42);
+    }
+
+    .btn-primary.speaking {
+      background: var(--wine-deep);
+      color: #fff9f0;
+    }
+
+    /* Caja de envío integrada abajo (plantilla estándar) */
+    .delivery-card {
+      background: linear-gradient(135deg, #fdf8f0 0%, #f8efe2 100%);
+      border: 1.5px solid var(--gold-rich);
+      border-radius: 24px;
+      padding: 1.9rem 1.75rem 2.1rem;
+      margin-top: 1.5rem;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(94, 23, 38, 0.08);
+    }
+
+    .delivery-title {
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--wine-deep);
+      margin-bottom: 1.25rem;
+    }
+
+    .delivery-inputs {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 0.85rem;
+      margin-bottom: 1.3rem;
+    }
+
+    .delivery-main-btns {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .btn-send-mail {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.88rem 1.75rem;
+      border-radius: 999px;
+      border: 2px solid var(--gold-rich);
+      background: #0c1f3d;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(12, 31, 61, 0.22);
+      transition: all 0.25s ease;
+    }
+
+    .btn-send-mail:hover {
+      transform: translateY(-2px);
+      background: #142f59;
+    }
+
+    .btn-send-wa {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.88rem 1.75rem;
+      border-radius: 999px;
+      border: 2px solid #5eead4;
+      background: #0a8770;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(10, 135, 112, 0.22);
+      transition: all 0.25s ease;
+    }
+
+    .btn-send-wa:hover {
+      transform: translateY(-2px);
+      background: #08725f;
+    }
+
+    .delivery-sub-btns {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.65rem 1.35rem;
+      border-radius: 999px;
+      border: 1.5px solid rgba(198, 146, 58, 0.65);
+      background: #ffffff;
+      color: var(--wine-deep);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--wine-deep);
+      color: #fff9f0;
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.65rem 1.25rem;
+      border-radius: 999px;
+      border: 1.5px solid rgba(198, 146, 58, 0.55);
+      background: #ffffff;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--terracotta);
+      color: var(--terracotta);
+    }
+
+    .save-status {
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--teal-soft);
+      margin-top: 0.9rem;
+      min-height: 1.2em;
+      font-weight: 600;
+    }
+
+    .closing-quote {
+      margin-top: 2rem;
+      text-align: center;
+      padding-top: 1.35rem;
+      border-top: 1px solid rgba(198, 146, 58, 0.32);
+    }
+
+    .closing-quote p {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.42rem;
+      font-weight: 600;
+      color: var(--wine-deep);
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .ambient-bg, .sparkles, .voice-selector-wrap, .actions-bar, .btn-listen-single, .delivery-main-btns, .delivery-sub-btns, .save-status, .chips-row { display: none !important; }
+      .container { box-shadow: none; border: 1.5px solid #c6923a; max-width: 100%; padding: 1.4rem; }
+      .section-card, .delivery-card { break-inside: avoid; }
+    }
+
+    @media (max-width: 600px) {
+      .container { padding: 1.9rem 1.2rem; border-radius: 22px; }
+      .section-card, .delivery-card { padding: 1.25rem; }
+      .delivery-inputs { grid-template-columns: 1fr; }
+      .delivery-main-btns, .delivery-sub-btns { flex-direction: column; }
+      .btn-send-mail, .btn-send-wa, .btn-secondary, .btn-ghost { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ambient-bg" aria-hidden="true">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="cap6Top" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#c86d51" stop-opacity="0.32" />
+          <stop offset="50%" stop-color="#e5b254" stop-opacity="0.34" />
+          <stop offset="100%" stop-color="#5f8689" stop-opacity="0.32" />
+        </linearGradient>
+        <linearGradient id="cap6Bot" x1="100%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#5f8689" stop-opacity="0.32" />
+          <stop offset="55%" stop-color="#e5b254" stop-opacity="0.3" />
+          <stop offset="100%" stop-color="#c86d51" stop-opacity="0.28" />
+        </linearGradient>
+      </defs>
+      <path d="M-80,150 C260,10 540,320 940,160 C1230,45 1410,210 1540,110 L1540,0 L-80,0 Z" fill="url(#cap6Top)" />
+      <path d="M-80,760 C270,620 580,870 990,690 C1250,580 1400,730 1540,650 L1540,900 L-80,900 Z" fill="url(#cap6Bot)" />
+    </svg>
+  </div>
+
+  <div class="sparkles" id="sparkles" aria-hidden="true"></div>
+
+  <main class="container">
+    <header class="header">
+      <div class="badge">✦ Capítulo 6 · Taller 6.4 ✦</div>
+      <h1>Relaciono lo que vivo con lo que siento</h1>
+      <p class="subtitle">Escuchar el interior para comprender nuestras emociones y respuestas</p>
+
+      <div class="divider">
+        <span class="divider-line"></span>
+        <span class="divider-star">✦</span>
+        <span class="divider-line"></span>
+      </div>
+
+      <!-- Selector de 4 voces (con prioridad de voz colombiana) -->
+      <div class="voice-selector-wrap" role="group" aria-label="Elegir voz de lectura">
+        <button type="button" class="voice-chip active" onclick="setVoiceProfile('es-F', this)">🎙️ Mujer (Español)</button>
+        <button type="button" class="voice-chip" onclick="setVoiceProfile('es-M', this)">🎙️ Hombre (Español)</button>
+        <button type="button" class="voice-chip" onclick="setVoiceProfile('en-F', this)">🎙️ Female (English)</button>
+        <button type="button" class="voice-chip" onclick="setVoiceProfile('en-M', this)">🎙️ Male (English)</button>
+      </div>
+
+      <!-- Escena animada viva: Conexión Mente · Corazón · Cuerpo -->
+      <div class="visual-stage">
+        <svg class="anim-svg" viewBox="0 0 480 205" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Conexión entre mente, emoción y cuerpo">
+          <!-- Halos de respiración -->
+          <circle class="pulse-ring" cx="240" cy="102" r="78" stroke="#c6923a" stroke-width="1.2" stroke-dasharray="4 4" />
+          <circle class="pulse-ring-delay" cx="240" cy="102" r="56" stroke="#5f8689" stroke-width="1.2" />
+
+          <!-- Líneas de conexión luminosas -->
+          <path class="energy-flow" d="M105 102 C155 62, 195 62, 240 102" stroke="#c86d51" stroke-width="2.2" stroke-linecap="round" />
+          <path class="energy-flow" d="M240 102 C285 62, 325 62, 375 102" stroke="#5f8689" stroke-width="2.2" stroke-linecap="round" />
+          <path class="energy-flow" d="M105 102 C175 158, 305 158, 375 102" stroke="#c6923a" stroke-width="1.8" stroke-linecap="round" />
+
+          <!-- Nodo Izquierdo: Situación / Mente -->
+          <g class="node-float">
+            <circle cx="95" cy="102" r="34" fill="#fffaf3" stroke="#c86d51" stroke-width="2" />
+            <circle cx="95" cy="96" r="11" stroke="#5e1726" stroke-width="1.8" />
+            <path d="M89 111 H101 M92 115 H98" stroke="#c6923a" stroke-width="2" stroke-linecap="round" />
+            <text x="95" y="154" text-anchor="middle" fill="#5e1726" font-size="11.5" font-weight="700">LO QUE VIVO</text>
+          </g>
+
+          <!-- Nodo Central: Corazón / Emoción -->
+          <g class="heart-beat">
+            <circle cx="240" cy="102" r="38" fill="#fff6eb" stroke="#c6923a" stroke-width="2.2" />
+            <path d="M240 118 C240 118 221 105 221 93 C221 86.5 226 82 232 82 C235.8 82 238.7 84.1 240 86.8 C241.3 84.1 244.2 82 248 82 C254 82 259 86.5 259 93 C259 105 240 118 240 118 Z" fill="#c86d51" />
+          </g>
+          <text x="240" y="158" text-anchor="middle" fill="#5e1726" font-size="11.5" font-weight="700">LO QUE SIENTO</text>
+
+          <!-- Nodo Derecho: Señales del Cuerpo -->
+          <g class="node-float" style="animation-delay: 1.1s;">
+            <circle cx="385" cy="102" r="34" fill="#f3f8f8" stroke="#5f8689" stroke-width="2" />
+            <path d="M369 102 Q377 88 385 102 T401 102" stroke="#5f8689" stroke-width="2.3" stroke-linecap="round" fill="none" />
+            <circle cx="385" cy="85" r="4" fill="#c6923a" />
+            <text x="385" y="154" text-anchor="middle" fill="#5e1726" font-size="11.5" font-weight="700">MI CUERPO</text>
+          </g>
+
+          <!-- Destellos decorativos -->
+          <circle cx="168" cy="64" r="3" fill="#c6923a" />
+          <circle cx="312" cy="64" r="3" fill="#c6923a" />
+          <circle cx="240" cy="36" r="3.5" fill="#c86d51" />
+        </svg>
+
+        <div class="intro-reflection">
+          <p><strong>Comprender estas conexiones</strong> nos permite reconocer lo que ocurre en nuestro interior, escuchar las señales del cuerpo y desarrollar respuestas más conscientes.</p>
+          <p>Regular las emociones significa reconocerlas, comprenderlas, transitarlas y aprender a gestionarlas. Herramientas suaves pueden acompañarnos en este proceso:</p>
+          <div class="practices-pills">
+            <span class="pill">✦ Respiración consciente</span>
+            <span class="pill">✦ Atención plena</span>
+            <span class="pill">✦ Meditación</span>
+            <span class="pill">✦ Oración</span>
+            <span class="pill">✦ Silencio interior</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- BLOQUE 1: RECONOCER LA INTENSIDAD DE NUESTRAS EMOCIONES -->
+    <section class="section-card">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="step-badge">1</span>
+          <h2 class="section-title">Reconocer la intensidad de nuestras emociones</h2>
+        </div>
+        <button type="button" class="btn-listen-single" onclick="speakSection(1, this)">
+          🔊 Escuchar bloque
+        </button>
+      </div>
+      <p class="section-lead">
+        El primer paso para reconocer una emoción es identificar qué estamos sintiendo y observar su intensidad. Ponerle nombre nos ayuda a comprender mejor nuestra respuesta.
+      </p>
+
+      <div class="field-group">
+        <label class="field-label" for="emo_nombre"><span class="field-dot"></span>¿Qué emoción estoy sintiendo?</label>
+        <input type="text" id="emo_nombre" placeholder="Ejemplo: tristeza, ansiedad, alegría, frustración, calma, enojo..." />
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="emo_intensidad"><span class="field-dot"></span>¿Qué intensidad tiene, de 0 a 10?</label>
+        <div class="meter-box">
+          <div class="meter-top">
+            <span style="font-size:0.85rem; color:var(--text-muted); font-weight:600;">Desliza para marcar el nivel:</span>
+            <span class="meter-value-pill" id="emo_badge">5 / 10 · Moderada</span>
+          </div>
+          <input type="range" id="emo_intensidad" min="0" max="10" value="5" oninput="updateMeter('emo_intensidad', 'emo_badge')" />
+          <div class="meter-scale">
+            <span>0 · Muy leve</span>
+            <span>5 · Moderada</span>
+            <span>10 · Muy intensa</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="emo_situacion"><span class="field-dot"></span>¿Qué situación pudo haberla desencadenado?</label>
+        <textarea id="emo_situacion" placeholder="Describe brevemente qué ocurrió, qué viste, escuchaste o pensaste..."></textarea>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="emo_recuerdo"><span class="field-dot"></span>¿La relaciono con algún recuerdo o experiencia anterior?</label>
+        <textarea id="emo_recuerdo" placeholder="Observa con amor si esta emoción te recuerda algún momento pasado..."></textarea>
+      </div>
+    </section>
+
+    <!-- BLOQUE 2: OBSERVAR LAS EMOCIONES EN EL CUERPO -->
+    <section class="section-card">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="step-badge">2</span>
+          <h2 class="section-title">Observar cómo experimentamos las emociones en el cuerpo</h2>
+        </div>
+        <button type="button" class="btn-listen-single" onclick="speakSection(2, this)">
+          🔊 Escuchar bloque
+        </button>
+      </div>
+      <p class="section-lead">
+        Algunas veces sentimos tensión, agitación, cambios en la respiración o diferentes sensaciones corporales que acompañan nuestro estado emocional.
+      </p>
+
+      <div class="field-group">
+        <label class="field-label" for="cuerpo_situacion"><span class="field-dot"></span>¿Qué situación despertó esta emoción?</label>
+        <input type="text" id="cuerpo_situacion" placeholder="Anota el momento o circunstancia específica..." />
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="cuerpo_sensacion"><span class="field-dot"></span>¿Qué estoy sintiendo en mi cuerpo?</label>
+        <div class="chips-row">
+          <button type="button" class="chip-btn" onclick="addChip('cuerpo_sensacion', 'Tensión en hombros o cuello', this)">Tensión muscular</button>
+          <button type="button" class="chip-btn" onclick="addChip('cuerpo_sensacion', 'Agitación en el pecho', this)">Agitación</button>
+          <button type="button" class="chip-btn" onclick="addChip('cuerpo_sensacion', 'Cambios en la respiración', this)">Respiración rápida</button>
+          <button type="button" class="chip-btn" onclick="addChip('cuerpo_sensacion', 'Nudo en el estómago', this)">Nudo en el estómago</button>
+          <button type="button" class="chip-btn" onclick="addChip('cuerpo_sensacion', 'Calma y ligereza', this)">Calma y ligereza</button>
+        </div>
+        <textarea id="cuerpo_sensacion" placeholder="Describe en qué parte de tu cuerpo lo sientes y cómo se manifiesta..."></textarea>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="cuerpo_intensidad"><span class="field-dot"></span>¿Qué intensidad tiene esta sensación?</label>
+        <div class="meter-box">
+          <div class="meter-top">
+            <span style="font-size:0.85rem; color:var(--text-muted); font-weight:600;">Intensidad física (0 a 10):</span>
+            <span class="meter-value-pill" id="cuerpo_badge">5 / 10 · Moderada</span>
+          </div>
+          <input type="range" id="cuerpo_intensidad" min="0" max="10" value="5" oninput="updateMeter('cuerpo_intensidad', 'cuerpo_badge')" />
+          <div class="meter-scale">
+            <span>0 · Imperceptible</span>
+            <span>5 · Presente</span>
+            <span>10 · Muy fuerte</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="cuerpo_atender"><span class="field-dot"></span>¿Qué puedo hacer en este momento para atender lo que estoy sintiendo?</label>
+        <textarea id="cuerpo_atender" placeholder="Ejemplo: hacer tres respiraciones profundas, guardar silencio unos minutos, caminar, orar o escribir..."></textarea>
+      </div>
+    </section>
+
+    <div class="actions-bar">
+      <button type="button" class="btn-primary" id="btnSpeakAll" onclick="speakAll()">
+        ✨ Escuchar todo mi taller
+      </button>
+    </div>
+
+    <!-- CAJA DE ENVÍO ESTÁNDAR -->
+    <section class="delivery-card">
+      <h3 class="delivery-title">✨ Enviar mi reflexión terminada a Angélica ✨</h3>
+
+      <div class="delivery-inputs">
+        <input type="text" id="paciente_nombre" placeholder="Nombre completo *" aria-label="Nombre completo" required />
+        <input type="date" id="paciente_fecha" aria-label="Fecha" required />
+      </div>
+
+      <div class="delivery-main-btns">
+        <button type="button" class="btn-send-mail" onclick="enviarCorreo()">
+          📥 1. ENVIAR AL CORREO
+        </button>
+        <button type="button" class="btn-send-wa" onclick="avisarWhatsApp()">
+          📲 2. AVISAR POR WHATSAPP
+        </button>
+      </div>
+
+      <div class="delivery-sub-btns">
+        <button type="button" class="btn-secondary" onclick="window.print()">
+          🖨️ Guardar / Imprimir Plantilla PDF
+        </button>
+        <button type="button" class="btn-ghost" onclick="clearAll()">
+          ↺ Reiniciar
+        </button>
+      </div>
+    </section>
+
+    <p class="save-status" id="saveStatus"></p>
+
+    <footer class="closing-quote">
+      <div class="divider">
+        <span class="divider-line"></span>
+        <span class="divider-star">✦</span>
+        <span class="divider-line"></span>
+      </div>
+      <p>«Aprender a reconocer estas señales nos ayuda a comprender nuestras respuestas y a desarrollar una mayor capacidad para gestionar las emociones.»</p>
+    </footer>
+  </main>
+
+  <script>
+    // Destellos dorados suaves
+    const sparklesContainer = document.getElementById('sparkles');
+    for (let i = 0; i < 28; i++) {
+      const sp = document.createElement('span');
+      sp.className = 'sparkle';
+      const size = Math.random() * 5 + 3;
+      sp.style.width = size + 'px';
+      sp.style.height = size + 'px';
+      sp.style.left = Math.random() * 100 + '%';
+      sp.style.top = (Math.random() * 90 + 10) + '%';
+      sp.style.animationDuration = (Math.random() * 7 + 6) + 's';
+      sp.style.animationDelay = (Math.random() * 6) + 's';
+      sparklesContainer.appendChild(sp);
+    }
+
+    // Medidor 0-10
+    function getLevelLabel(val) {
+      const n = Number(val);
+      if (n === 0) return '0 / 10 · En calma';
+      if (n <= 3) return `${n} / 10 · Suave`;
+      if (n <= 6) return `${n} / 10 · Moderada`;
+      if (n <= 8) return `${n} / 10 · Alta`;
+      return `${n} / 10 · Muy intensa`;
+    }
+
+    function updateMeter(rangeId, badgeId) {
+      const val = document.getElementById(rangeId).value;
+      document.getElementById(badgeId).textContent = getLevelLabel(val);
+      saveData();
+    }
+
+    // Etiquetas rápidas de sensaciones
+    function addChip(textareaId, text, btn) {
+      const area = document.getElementById(textareaId);
+      btn.classList.toggle('active');
+      const current = area.value.trim();
+      if (!current.includes(text)) {
+        area.value = current ? `${current}, ${text.toLowerCase()}` : text;
+      }
+      saveData();
+    }
+
+    // Autoguardado local
+    const fieldIds = [
+      'emo_nombre', 'emo_intensidad', 'emo_situacion', 'emo_recuerdo',
+      'cuerpo_situacion', 'cuerpo_sensacion', 'cuerpo_intensidad', 'cuerpo_atender',
+      'paciente_nombre', 'paciente_fecha'
+    ];
+    const storageKey = 'taller_6_4_relaciono_vivo_siento';
+    const saveStatus = document.getElementById('saveStatus');
+
+    function saveData() {
+      const data = {};
+      fieldIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) data[id] = el.value;
+      });
+      localStorage.setItem(storageKey, JSON.stringify(data));
+      saveStatus.textContent = '✦ Tus respuestas se guardan automáticamente en este dispositivo.';
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const saved = JSON.parse(localStorage.getItem(storageKey) || '{}');
+      fieldIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el && saved[id] !== undefined) {
+          el.value = saved[id];
+        }
+      });
+      const dateInput = document.getElementById('paciente_fecha');
+      if (dateInput && !dateInput.value) {
+        dateInput.value = new Date().toISOString().split('T')[0];
+      }
+      document.getElementById('emo_badge').textContent = getLevelLabel(document.getElementById('emo_intensidad').value);
+      document.getElementById('cuerpo_badge').textContent = getLevelLabel(document.getElementById('cuerpo_intensidad').value);
+
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.getVoices();
+        window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+      }
+    });
+
+    fieldIds.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('input', saveData);
+    });
+
+    // Selección de 4 voces (con prioridad Colombia)
+    let voiceProfile = 'es-F';
+    let activeBtn = null;
+
+    function setVoiceProfile(profile, btn) {
+      voiceProfile = profile;
+      document.querySelectorAll('.voice-chip').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      stopSpeech();
+    }
+
+    function stopSpeech() {
+      window.speechSynthesis.cancel();
+      if (activeBtn) {
+        activeBtn.classList.remove('speaking');
+        activeBtn.innerHTML = activeBtn.id === 'btnSpeakAll'
+          ? '✨ Escuchar todo mi taller'
+          : '🔊 Escuchar bloque';
+        activeBtn = null;
+      }
+    }
+
+    function getSelectedVoice(profile) {
+      const voices = window.speechSynthesis.getVoices();
+      const femaleNames = /female|mujer|salome|ximena|soledad|paulina|monica|helena|sabina|dalia|paloma|camila|valentina|sofia|samantha|victoria|zira|aria|jenny|google/i;
+      const maleNames = /male|hombre|gonzalo|jorge|carlos|diego|juan|raul|pablo|andres|david|mark|guy|christopher|roger/i;
+
+      if (profile === 'es-F') {
+        return (
+          voices.find(v => v.lang.toLowerCase().includes('es-co') && !maleNames.test(v.name)) ||
+          voices.find(v => /es-419|es-mx|es-us|es-ar|es-cl|es-pe/i.test(v.lang) && !maleNames.test(v.name)) ||
+          voices.find(v => v.lang.toLowerCase().startsWith('es') && femaleNames.test(v.name)) ||
+          voices.find(v => v.lang.toLowerCase().startsWith('es')) ||
+          null
+        );
+      }
+      if (profile === 'es-M') {
+        return (
+          voices.find(v => v.lang.toLowerCase().includes('es-co') && maleNames.test(v.name)) ||
+          voices.find(v => /es-419|es-mx|es-us|es-ar|es-cl|es-pe/i.test(v.lang) && maleNames.test(v.name)) ||
+          voices.find(v => v.lang.toLowerCase().startsWith('es') && maleNames.test(v.name)) ||
+          voices.find(v => v.lang.toLowerCase().startsWith('es')) ||
+          null
+        );
+      }
+      if (profile === 'en-F') {
+        return (
+          voices.find(v => v.lang.toLowerCase().startsWith('en') && femaleNames.test(v.name)) ||
+          voices.find(v => v.lang.toLowerCase().startsWith('en')) ||
+          null
+        );
+      }
+      if (profile === 'en-M') {
+        return (
+          voices.find(v => v.lang.toLowerCase().startsWith('en') && maleNames.test(v.name)) ||
+          voices.find(v => v.lang.toLowerCase().startsWith('en')) ||
+          null
+        );
+      }
+      return null;
+    }
+
+    function speakText(text, btn, defaultLabel) {
+      if (activeBtn === btn && window.speechSynthesis.speaking) {
+        stopSpeech();
+        return;
+      }
+      stopSpeech();
+
+      const u = new SpeechSynthesisUtterance(text);
+      const voice = getSelectedVoice(voiceProfile);
+      if (voice) {
+        u.voice = voice;
+        u.lang = voice.lang;
+      } else {
+        u.lang = voiceProfile.startsWith('en') ? 'en-US' : 'es-CO';
+      }
+      u.rate = 0.95;
+      u.pitch = voiceProfile.endsWith('-M') ? 0.92 : 1.03;
+
+      activeBtn = btn;
+      btn.classList.add('speaking');
+      btn.innerHTML = '⏹ Detener audio';
+
+      u.onend = () => {
+        btn.classList.remove('speaking');
+        btn.innerHTML = defaultLabel;
+        activeBtn = null;
+      };
+      u.onerror = () => {
+        btn.classList.remove('speaking');
+        btn.innerHTML = defaultLabel;
+        activeBtn = null;
+      };
+
+      window.speechSynthesis.speak(u);
+    }
+
+    function speakSection(num, btn) {
+      if (num === 1) {
+        const emo = document.getElementById('emo_nombre').value.trim() || 'Aún sin especificar';
+        const inten = document.getElementById('emo_intensidad').value;
+        const sit = document.getElementById('emo_situacion').value.trim() || 'Sin respuesta aún';
+        const rec = document.getElementById('emo_recuerdo').value.trim() || 'Sin respuesta aún';
+        const text = `Bloque 1. Reconocer la intensidad de nuestras emociones. ¿Qué emoción estoy sintiendo?: ${emo}. Intensidad de cero a diez: ${inten}. ¿Qué situación pudo haberla desencadenado?: ${sit}. ¿La relaciono con algún recuerdo o experiencia anterior?: ${rec}.`;
+        speakText(text, btn, '🔊 Escuchar bloque');
+      } else {
+        const sit = document.getElementById('cuerpo_situacion').value.trim() || 'Sin respuesta aún';
+        const sen = document.getElementById('cuerpo_sensacion').value.trim() || 'Sin respuesta aún';
+        const inten = document.getElementById('cuerpo_intensidad').value;
+        const ate = document.getElementById('cuerpo_atender').value.trim() || 'Sin respuesta aún';
+        const text = `Bloque 2. Observar cómo experimentamos las emociones en el cuerpo. ¿Qué situación despertó esta emoción?: ${sit}. ¿Qué estoy sintiendo en mi cuerpo?: ${sen}. Intensidad física de cero a diez: ${inten}. ¿Qué puedo hacer en este momento para atender lo que estoy sintiendo?: ${ate}.`;
+        speakText(text, btn, '🔊 Escuchar bloque');
+      }
+    }
+
+    function speakAll() {
+      const btn = document.getElementById('btnSpeakAll');
+      const emo = document.getElementById('emo_nombre').value.trim() || 'Aún sin especificar';
+      const inten1 = document.getElementById('emo_intensidad').value;
+      const sit1 = document.getElementById('emo_situacion').value.trim() || 'Sin respuesta aún';
+      const rec = document.getElementById('emo_recuerdo').value.trim() || 'Sin respuesta aún';
+      const sit2 = document.getElementById('cuerpo_situacion').value.trim() || 'Sin respuesta aún';
+      const sen = document.getElementById('cuerpo_sensacion').value.trim() || 'Sin respuesta aún';
+      const inten2 = document.getElementById('cuerpo_intensidad').value;
+      const ate = document.getElementById('cuerpo_atender').value.trim() || 'Sin respuesta aún';
+
+      const full = `Taller 6.4: Relaciono lo que vivo con lo que siento. Comprender estas conexiones nos permite reconocer lo que ocurre en nuestro interior, escuchar las señales del cuerpo y desarrollar respuestas más conscientes. Bloque 1: Reconocer la intensidad de nuestras emociones. Emoción: ${emo}. Intensidad: ${inten1} de 10. Situación desencadenante: ${sit1}. Relación con recuerdos anteriores: ${rec}. Bloque 2: Observar cómo experimentamos las emociones en el cuerpo. Situación: ${sit2}. Sensaciones corporales: ${sen}. Intensidad física: ${inten2} de 10. Acción para atender lo que siento: ${ate}. Aprender a reconocer estas señales nos ayuda a comprender nuestras respuestas y a desarrollar una mayor capacidad para gestionar las emociones.`;
+      speakText(full, btn, '✨ Escuchar todo mi taller');
+    }
+
+    function clearAll() {
+      if (!confirm('¿Deseas reiniciar la plantilla y borrar tus respuestas?')) return;
+      stopSpeech();
+      document.getElementById('emo_nombre').value = '';
+      document.getElementById('emo_intensidad').value = 5;
+      document.getElementById('emo_situacion').value = '';
+      document.getElementById('emo_recuerdo').value = '';
+      document.getElementById('cuerpo_situacion').value = '';
+      document.getElementById('cuerpo_sensacion').value = '';
+      document.getElementById('cuerpo_intensidad').value = 5;
+      document.getElementById('cuerpo_atender').value = '';
+      document.querySelectorAll('.chip-btn').forEach(c => c.classList.remove('active'));
+      document.getElementById('emo_badge').textContent = getLevelLabel(5);
+      document.getElementById('cuerpo_badge').textContent = getLevelLabel(5);
+      saveData();
+      saveStatus.textContent = '✦ Hoja reiniciada.';
+    }
+
+    // Validación y envío a Angélica
+    function validarPaciente() {
+      const nombre = document.getElementById('paciente_nombre').value.trim();
+      const fecha = document.getElementById('paciente_fecha').value;
+      if (!nombre) {
+        alert('Por favor escribe tu Nombre completo antes de enviar.');
+        document.getElementById('paciente_nombre').focus();
+        return null;
+      }
+      if (!fecha) {
+        alert('Por favor selecciona la Fecha antes de enviar.');
+        document.getElementById('paciente_fecha').focus();
+        return null;
+      }
+      return { nombre, fecha };
+    }
+
+    function enviarCorreo() {
+      const p = validarPaciente();
+      if (!p) return;
+
+      const emo = document.getElementById('emo_nombre').value.trim() || '(Sin responder)';
+      const inten1 = document.getElementById('emo_badge').textContent;
+      const sit1 = document.getElementById('emo_situacion').value.trim() || '(Sin responder)';
+      const rec = document.getElementById('emo_recuerdo').value.trim() || '(Sin responder)';
+
+      const sit2 = document.getElementById('cuerpo_situacion').value.trim() || '(Sin responder)';
+      const sen = document.getElementById('cuerpo_sensacion').value.trim() || '(Sin responder)';
+      const inten2 = document.getElementById('cuerpo_badge').textContent;
+      const ate = document.getElementById('cuerpo_atender').value.trim() || '(Sin responder)';
+
+      const asunto = `Taller 6.4 – Relaciono lo que vivo con lo que siento | ${p.nombre} (${p.fecha})`;
+      const cuerpo = [
+        'TALLER 6.4 – RELACIONO LO QUE VIVO CON LO QUE SIENTO',
+        'Capítulo 6 · Taller 6.4',
+        '==================================================',
+        `Nombre completo: ${p.nombre}`,
+        `Fecha: ${p.fecha}`,
+        '==================================================',
+        '',
+        '1. RECONOCER LA INTENSIDAD DE NUESTRAS EMOCIONES',
+        '--------------------------------------------------',
+        '• ¿Qué emoción estoy sintiendo?',
+        `  ${emo}`,
+        '',
+        '• ¿Qué intensidad tiene, de 0 a 10?',
+        `  ${inten1}`,
+        '',
+        '• ¿Qué situación pudo haberla desencadenado?',
+        `  ${sit1}`,
+        '',
+        '• ¿La relaciono con algún recuerdo o experiencia anterior?',
+        `  ${rec}`,
+        '',
+        '2. OBSERVAR CÓMO EXPERIMENTAMOS LAS EMOCIONES EN EL CUERPO',
+        '--------------------------------------------------',
+        '• ¿Qué situación despertó esta emoción?',
+        `  ${sit2}`,
+        '',
+        '• ¿Qué estoy sintiendo en mi cuerpo?',
+        `  ${sen}`,
+        '',
+        '• ¿Qué intensidad tiene esta sensación?',
+        `  ${inten2}`,
+        '',
+        '• ¿Qué puedo hacer en este momento para atender lo que estoy sintiendo?',
+        `  ${ate}`,
+        '',
+        '==================================================',
+        'Enviado desde el Taller Interactivo 6.4'
+      ].join('\n');
+
+      window.location.href = `mailto:docangelica2411@gmail.com?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
+    }
+
+    function avisarWhatsApp() {
+      const p = validarPaciente();
+      if (!p) return;
+
+      const mensaje = `Hola Angélica, soy ${p.nombre}. Te aviso que acabo de enviar a tu correo mi Taller 6.4 ("Relaciono lo que vivo con lo que siento") con fecha ${p.fecha}.`;
+      window.open(`https://wa.me/573004219017?text=${encodeURIComponent(mensaje)}`, '_blank');
+    }
+  </script>
+</body>
+</html>
